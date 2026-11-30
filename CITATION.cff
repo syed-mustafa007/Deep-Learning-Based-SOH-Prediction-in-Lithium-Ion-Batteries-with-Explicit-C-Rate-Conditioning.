@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as a software project and add the confirmed project authors before publication."
+title: "C-Rate-Aware Lithium-Ion Battery State-of-Health Prediction"
+version: 1.0.0
+type: software
+authors:
+  - name: "Project contributors"
+license: MIT
