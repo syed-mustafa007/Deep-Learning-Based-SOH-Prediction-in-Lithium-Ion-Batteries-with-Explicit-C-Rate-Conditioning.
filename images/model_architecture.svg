@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560" role="img" aria-labelledby="title desc">
+  <title id="title">C-rate-aware battery SOH prediction architecture</title>
+  <desc id="desc">Three sensor channels are transformed into 24 time-domain features and 18 spectral features, then combined with a C-rate channel. Two Conv1D layers, global average pooling, query/value gating and a regression head estimate SOH.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 2; rx: 14; }
+      .accent { fill: #e0f2fe; stroke: #0369a1; stroke-width: 2; rx: 14; }
+      .attention { fill: #fef3c7; stroke: #b45309; stroke-width: 2; rx: 14; }
+      .output { fill: #dcfce7; stroke: #15803d; stroke-width: 2; rx: 14; }
+      .label { font-family: Arial, Helvetica, sans-serif; font-size: 20px; fill: #0f172a; text-anchor: middle; }
+      .small { font-family: Arial, Helvetica, sans-serif; font-size: 15px; fill: #334155; text-anchor: middle; }
+      .arrow { stroke: #334155; stroke-width: 2.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect x="24" y="20" width="1352" height="520" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="700" y="60" class="label" font-size="27" font-weight="bold">C-Rate-Aware Lithium-Ion Battery SOH Prediction</text>
+
+  <rect x="55" y="112" width="190" height="110" class="box"/>
+  <text x="150" y="150" class="label">Sensor traces</text>
+  <text x="150" y="181" class="small">Voltage · Current · Temperature</text>
+
+  <path d="M245 167 H290" class="arrow"/>
+  <rect x="300" y="95" width="230" height="145" class="accent"/>
+  <text x="415" y="131" class="label">Feature extraction</text>
+  <text x="415" y="164" class="small">24 time-domain channels</text>
+  <text x="415" y="190" class="small">18 STFT-band channels</text>
+  <text x="415" y="216" class="small">+ 1 explicit C-rate channel</text>
+
+  <path d="M530 167 H580" class="arrow"/>
+  <rect x="590" y="112" width="170" height="110" class="box"/>
+  <text x="675" y="151" class="label">Input tensor</text>
+  <text x="675" y="185" class="small">43 × 50</text>
+
+  <path d="M760 167 H800" class="arrow"/>
+  <rect x="810" y="96" width="165" height="142" class="accent"/>
+  <text x="892" y="135" class="label">Conv1D × 2</text>
+  <text x="892" y="168" class="small">ReLU activations</text>
+  <text x="892" y="194" class="small">Temporal encoding</text>
+
+  <path d="M975 167 H1015" class="arrow"/>
+  <rect x="1025" y="112" width="150" height="110" class="box"/>
+  <text x="1100" y="151" class="label">Global avg.</text>
+  <text x="1100" y="180" class="label">pooling</text>
+
+  <path d="M1100 222 V290 H1010" class="arrow"/>
+  <rect x="850" y="300" width="320" height="145" class="attention"/>
+  <text x="1010" y="337" class="label">Lightweight Q/V fusion</text>
+  <text x="1010" y="371" class="small">Query projection → sigmoid gate</text>
+  <text x="1010" y="398" class="small">Value projection → gated context</text>
+  <text x="1010" y="424" class="small">(Reference Q/V gating implementation)</text>
+
+  <path d="M850 372 H785" class="arrow"/>
+  <rect x="610" y="317" width="165" height="110" class="box"/>
+  <text x="692" y="355" class="label">Dense head</text>
+  <text x="692" y="385" class="small">ReLU + dropout</text>
+  <text x="692" y="408" class="small">Sigmoid output</text>
+
+  <path d="M610 372 H565" class="arrow"/>
+  <rect x="365" y="317" width="190" height="110" class="output"/>
+  <text x="460" y="357" class="label">Predicted SOH</text>
+  <text x="460" y="391" class="small">Normalized [0, 1]</text>
+
+  <text x="700" y="490" class="small">Reference implementation: Conv1D → GAP → sigmoid Q/V feature gate → SOH regression</text>
+</svg>
